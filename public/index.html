@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rushline • Arcade Racing</title>
+<meta name="theme-color" content="#081631">
+<link rel="icon" href="flag.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="garage">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6l-6 6"/></symbol>
+<symbol id="keyb" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.5M10 9h.5M14 9h.5M18 9h.5M5 12h.5M10 12h.5M14 12h.5M18 12h.5M8 15h8"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="3"/></symbol>
+<symbol id="double" viewBox="0 0 24 24"><path d="M3 5l6 7-6 7m10-14 6 7-6 7" stroke-width="3.5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12l4 5 10-11" stroke-width="3.3"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 21V3M4 4c6-5 9 4 16 0v10c-7 4-10-5-16 0z"/></symbol>
+<symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+<symbol id="pausemark" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+</svg>
+<div id="menu">
+ <div class="sweep"></div><div class="mesh"></div>
+ <header>
+  <div class="brand"><img src="flag.svg" alt=""><span>RUSH<b>LINE</b></span></div>
+  <div class="topButtons">
+   <button id="guide"><svg><use href="#keyb"/></svg><span>Kontrol</span></button>
+   <button id="audio" aria-label="Efek suara" title="Efek suara (M)"><svg><use href="#speaker"/></svg></button>
+   <button id="screen" aria-label="Layar penuh" title="Layar penuh"><svg><use href="#full"/></svg></button>
+  </div>
+ </header>
+ <main>
+  <section class="choice">
+   <div class="sect"><span class="slashes"></span>PILIH ARENA</div>
+   <div id="cards"></div>
+   <button class="primary" id="play"><span id="verb">Mulai balap</span><svg><use href="#double"/></svg></button>
+  </section>
+  <section class="showroom">
+   <div class="stand">
+    <div id="bigNo">07</div><div class="orbit"></div>
+    <div class="platform"></div><div id="mount"></div>
+   </div>
+   <div class="details">
+    <div class="selector">
+     <button class="round" id="prev" aria-label="Mobil sebelumnya"><svg><use href="#right"/></svg></button>
+     <div class="carTitle"><div id="index"></div><h1 id="carName"></h1></div>
+     <button class="round" id="next" aria-label="Mobil selanjutnya"><svg><use href="#right"/></svg></button>
+    </div>
+    <div class="stats" id="stats"></div>
+   </div>
+  </section>
+ </main>
+ <footer><span><kbd>←</kbd><kbd>→</kbd> Ganti mobil</span><span><kbd>↑</kbd><kbd>↓</kbd> Pilih arena</span><span><kbd>Enter</kbd> Mulai</span><span class="best" id="best"></span></footer>
+</div>
+<canvas id="view" tabindex="-1" aria-label="Tampilan 3D"></canvas>
+<div id="hud" hidden>
+ <div class="hudLeft">
+  <div class="place"><span class="slashes"></span><span id="location"></span></div>
+  <div id="raceInfo">
+   <div class="placement"><strong id="rank">1</strong><em>/ 6</em><div class="lap">LAP <b id="lap">1</b> / 3</div></div>
+   <div id="timer">00:00.00</div>
+  </div>
+  <div id="townInfo"><div id="collected"></div><div id="job"></div></div>
+ </div>
+ <button class="round" id="pause" aria-label="Jeda"><svg><use href="#pausemark"/></svg></button>
+ <div id="center"></div><div id="alert"></div>
+ <div id="mapBox"><canvas width="380" height="380" id="map"></canvas><div id="where"></div></div>
+ <div id="interaction"></div>
+ <div id="dash">
+  <div id="power"></div>
+  <div class="speed"><i id="speed">0</i><span>KM/J</span></div>
+  <div id="energy"><b id="bar"></b></div>
+  <div class="charge"><span>Shift &nbsp; • &nbsp; Nitro</span><span id="fuel">100%</span></div>
+ </div>
+ <div id="foot"></div><div id="boostFx"></div>
+</div>
+<section id="overlay" hidden>
+ <article id="panel">
+  <button id="closeBox" aria-label="Tutup"><svg><use href="#close"/></svg></button>
+  <div class="sect"><span class="slashes"></span><span id="eyebrow"></span></div>
+  <h2 id="headline"></h2><div id="content"></div><div id="actions"></div>
+ </article>
+</section>
+<div id="loading" hidden><div class="brand"><img src="flag.svg" alt=""><span>RUSH<b>LINE</b></span></div><div id="loadText">Menyiapkan arena…</div></div>
+<script type="module" src="js/game.js"></script>
+</body></html>
