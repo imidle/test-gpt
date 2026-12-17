@@ -1,6 +1,0 @@
-*
-!public/
-!public/**
-!nginx.conf
-!Containerfile
-
